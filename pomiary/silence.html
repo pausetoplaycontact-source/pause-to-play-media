@@ -1,0 +1,399 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Listening to silence</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="One minute of listening. Notice the sounds around you, one by one, and keep a light map of them. Everything stays on your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap">
+<style>
+/* VOICE hushed ritual: the page waits for you, it never hurries you
+   IDEA one minute of noticing sounds; the gold dial is a 60-second clock and becomes a light map of what you heard
+   COLOUR ivory ground, olive ink, compass gold; soft light washes per sound
+   TYPE Cormorant Garamond titles and cues, Jost Light text
+   LAYOUT one column centred on the dial, phone first */
+:root{color-scheme:light;--ivory:#FBF9F4;--linen:#EFEAE1;--sage:#D9DBC9;--sage-2:#C6CAB0;--ink:#38382A;--soft:#5C5B4B;--rule:#DCD4C4;--gold:#B8964F;--gold-ink:#7E632E;--olive:#34362A;--on-olive:#F4EFE5;--disp:"Cormorant Garamond","EB Garamond",Garamond,"Times New Roman",serif;--body:"Jost","Futura","Avenir Next",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--ivory);color:var(--ink);font-family:var(--body);font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.app{max-width:560px;margin:0 auto;padding:max(28px,env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) max(40px,env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));text-align:center}
+.top{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold-ink);font-family:var(--disp);font-size:16px;letter-spacing:.05em}
+.top svg{width:28px;height:28px}
+h1{font-family:var(--disp);font-weight:500;font-size:clamp(36px,9vw,50px);line-height:1.02;letter-spacing:-.01em;margin:16px 0 10px}
+h1 i{font-weight:400;color:var(--gold-ink)}
+.lede{color:var(--soft);margin:0 auto;max-width:34ch}
+.dial{position:relative;width:min(80vw,340px);aspect-ratio:1;margin:20px auto 4px}
+.dial canvas{position:absolute;inset:0;width:100%;height:100%}
+.dial img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain;opacity:.9;transition:opacity .8s}
+.clock{font-family:var(--disp);font-style:italic;font-size:18px;color:var(--gold-ink);margin-top:2px}
+.clock b{font-style:normal;font-weight:500;font-size:22px;color:var(--ink)}
+.live{display:flex;justify-content:center;gap:18px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);min-height:18px;margin-top:4px}
+.live span{display:inline-flex;align-items:center;gap:6px}
+.live i{display:inline-block;width:7px;height:7px;border-radius:50%;border:1px solid var(--gold)}
+.live i.on{background:var(--gold)}
+.cue{font-family:var(--disp);font-style:italic;font-size:clamp(24px,6.3vw,29px);line-height:1.2;color:var(--gold-ink);min-height:2.5em;margin:14px auto 0;max-width:21ch;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+.cue.fade{opacity:0}
+.sub{min-height:1.7em;color:var(--soft);font-size:15px;margin:0 auto;max-width:34ch}
+.sounds{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;max-width:360px;margin:16px auto 0}
+.sounds button{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;font:300 12px/1.2 var(--body);letter-spacing:.06em;color:var(--soft);cursor:pointer;touch-action:manipulation}
+.sounds .ic{width:60px;height:60px;border-radius:50%;border:1px solid var(--rule);background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .15s,border-color .3s,box-shadow .3s}
+.sounds svg{width:30px;height:30px;fill:none;stroke:var(--gold-ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.sounds button:active .ic{transform:scale(.93)}
+.sounds button.hit .ic{border-color:var(--gold);box-shadow:0 0 0 5px rgba(184,150,79,.18)}
+.sounds .n{position:absolute;top:-3px;right:calc(50% - 36px);min-width:19px;height:19px;border-radius:10px;background:var(--olive);color:var(--on-olive);font:400 11px/19px var(--body);padding:0 5px}
+.sounds .n:empty{display:none}
+.sounds.off{opacity:.35;pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 34px;border-radius:999px;border:1px solid var(--olive);background:var(--olive);color:var(--on-olive);font:400 16px/1.2 var(--body);letter-spacing:.06em;cursor:pointer;text-decoration:none}
+.btn:hover{background:#25271d}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--sage-2)}
+.btn.ghost:hover{background:var(--sage)}
+.btn:focus-visible,.sounds button:focus-visible,.link:focus-visible{outline:1px solid var(--gold-ink);outline-offset:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.link{background:none;border:0;font:300 15px var(--body);color:var(--gold-ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;margin-top:12px;padding:8px}
+.howto{list-style:none;counter-reset:h;padding:0;margin:18px auto 0;max-width:33ch;text-align:left;font-size:15px;color:var(--soft)}
+.howto li{counter-increment:h;padding:7px 0 7px 34px;position:relative;border-top:1px solid var(--rule)}
+.howto li::before{content:counter(h);position:absolute;left:2px;top:8px;width:22px;height:22px;border:1px solid var(--gold);border-radius:50%;font:400 12px/21px var(--body);text-align:center;color:var(--gold-ink)}
+.fine{font-size:13px;color:var(--soft);margin:20px auto 0;max-width:40ch;line-height:1.55}
+.done h2{font-family:var(--disp);font-weight:500;font-size:clamp(30px,7.5vw,38px);line-height:1.1;margin:4px 0 6px}
+.done p{color:var(--soft);margin:0 auto;max-width:34ch}
+.legend{font-size:13px;color:var(--soft);max-width:36ch;margin:8px auto 0}
+.tally{font-family:var(--disp);font-style:italic;font-size:20px;color:var(--gold-ink);margin:10px auto 0;max-width:30ch;line-height:1.35}
+.why{font-size:15px;color:var(--soft);max-width:36ch;margin:18px auto 0;padding-top:14px;border-top:1px solid var(--rule);text-align:left}
+.why b{font-weight:400;color:var(--ink)}
+.dbg{font:12px/1.4 ui-monospace,monospace;color:var(--soft);margin-top:10px;white-space:pre}
+body.listening h1,body.listening .lede{display:none}
+body.listening .dial{width:min(66vw,300px);margin-top:14px}
+body.listening .cue{margin-top:8px;min-height:2.4em}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.cue{transition:none}}
+:root{color-scheme:dark;--ivory:#121309;--linen:#1b1d12;--sage:#26281a;--sage-2:#2f3221;--ink:#efe9da;--soft:#b9b29d;--rule:#3a3a28;--gold:#d2b57a;--gold-ink:#d2b57a;--gold-ol:#e3c88c;--olive:#1b1d12;--on-olive:#efe9da;--on-olive-soft:#b9b29d}
+html,body{background:#121309!important;color:#efe9da}
+#pick img{display:none!important}
+.lens{background:radial-gradient(circle at 50% 45%,#2B2E22,#1A1C14 70%)!important}
+.mode,.steps span.on,.pick button,.sounds .ic,.pair .mini{background:#1b1d12!important}
+.mode button.on,.mode .on{background:#d2b57a!important;color:#121309!important}
+.hint,.level{background:rgba(18,19,9,.9)!important}
+#pick button{width:34px;height:34px;border-radius:50%;border:1px solid #d2b57a;background:radial-gradient(circle,#2f3221,#1b1d12)}
+canvas{filter:none}
+.ptp-close{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;z-index:99;width:40px;height:40px;border-radius:50%;border:1px solid #3a3a28;background:#1b1d12;color:#d2b57a;font:300 22px/1 Jost,sans-serif;cursor:pointer}
+</style>
+
+</head><body><main class="app">
+  <div class="top"><svg viewBox="0 0 1080 1080" aria-hidden="true"><g transform="translate(540 540) scale(.92) translate(-362.93 -376.05)" fill="none" stroke="#A47A38" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M205,92 A325,325 0 1 0 628,188"/><path d="M378,690 L378,612 C378,588 348,572 345,545 C340,500 322,445 320,400 C318,355 338,322 372,268"/><path d="M345,543 C290,505 222,455 176,420 C185,450 250,500 345,543"/><path d="M347,545 C365,470 420,385 483,350 C495,380 460,450 347,545"/><path d="M372,268 C345,225 255,205 200,250 C165,280 172,330 230,338 C290,345 335,315 372,268"/><path d="M372,265 C330,240 275,215 258,185 C238,150 260,115 272,95 C285,72 284,45 290,22 C350,40 398,92 406,152 C412,200 395,238 372,265"/><path d="M403,205 C450,165 505,138 565,145 C540,205 480,262 375,272"/></g></svg>Pause to Play</div>
+
+  <h1>Listening <i>to silence</i></h1>
+  <p class="lede" id="lede">One minute. Stay where you are and notice the sounds around you, one by one. Each one you name becomes a touch of gold.</p>
+
+  <div class="dial" id="dial">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <img id="wc" alt="">
+  </div>
+  <div class="clock" id="clock" hidden><b id="secs">60</b> seconds left</div>
+
+  <!-- start -->
+  <section id="vStart">
+    <ol class="howto">
+      <li>Sit still. Rest the phone in your hand or on your lap, screen up.</li>
+      <li>Listen. Each time you notice a sound, tap what it was: a bird, the wind, a voice, traffic…</li>
+      <li>Near or far, loud or faint, every sound counts. Even your own breath.</li>
+    </ol>
+    <div class="row"><button class="btn" id="go">Begin</button></div>
+    <button class="link" id="goQuiet">Listen without the microphone</button>
+    <p class="fine">With the microphone on, the dial also shows how loud or quiet the room is and whether a sound is low or high. Your phone can't tell a bird from a car, so you name the sounds. Nothing is recorded, saved or sent.</p>
+  </section>
+
+  <!-- listening -->
+  <section id="vListen" hidden>
+    <div class="live" id="live" aria-hidden="true"><span><i id="lvLoud"></i><em id="lvLoudT" style="font-style:normal">quiet</em></span><span><i id="lvPitch"></i><em id="lvPitchT" style="font-style:normal">low</em></span></div>
+    <p class="cue" id="cue" aria-live="polite"></p>
+    <p class="sub" id="sub"></p>
+    <div class="sounds" id="sounds" role="group" aria-label="Tap the sound you heard"></div>
+    <div class="row"><button class="btn ghost" id="stop">End</button></div>
+    <div class="dbg" id="dbg" hidden></div>
+  </section>
+
+  <!-- finished -->
+  <section id="vDone" class="done" hidden>
+    <h2 id="doneT">Your minute of listening</h2>
+    <p class="tally" id="tally"></p>
+    <p class="legend" id="legend"></p>
+    <div class="row"><button class="btn" id="save">Save my sound map</button><button class="btn ghost" id="again">Listen again</button></div>
+    <p class="why"><b>Why it works.</b> Quiet itself can calm the body. In a small study, a two-minute silence between pieces of music lowered heart rate, blood pressure and breathing rate below the listeners' resting level (Bernardi, Porta &amp; Sleight, <i>Heart</i>, 2006). And a review of studies on natural sounds found that sounds like birdsong and water lower stress and lift mood (Buxton et al., <i>PNAS</i>, 2021).</p>
+  </section>
+
+  <!-- no mic -->
+  <section id="vNoMic" hidden>
+    <p class="cue" id="noMicT" style="font-size:22px"></p>
+    <p class="sub" id="noMicS"></p>
+    <div class="row"><button class="btn" id="toQuiet">Listen without the microphone</button><button class="btn ghost" id="retry">Try again</button></div>
+  </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const WC={"stillness": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3dfa6%22%20stop-opacity%3D%22.95%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22190%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.65%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.59%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2284%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.54%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22106%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.48%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22128%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.43%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.38%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22172%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.32%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22194%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.27%22%20stroke-width%3D%221%22/%3E%3C/svg%3E", "nature": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3dfa6%22%20stop-opacity%3D%22.95%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22190%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.65%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.59%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2284%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.54%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22106%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.48%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22128%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.43%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.38%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22172%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.32%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22194%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.27%22%20stroke-width%3D%221%22/%3E%3C/svg%3E", "sleep": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3dfa6%22%20stop-opacity%3D%22.95%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22190%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.65%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.59%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2284%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.54%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22106%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.48%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22128%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.43%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.38%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22172%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.32%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22194%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.27%22%20stroke-width%3D%221%22/%3E%3C/svg%3E", "movement": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3dfa6%22%20stop-opacity%3D%22.95%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22190%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.65%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.59%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2284%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.54%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22106%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.48%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22128%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.43%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.38%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22172%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.32%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22194%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.27%22%20stroke-width%3D%221%22/%3E%3C/svg%3E", "nourishment": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3dfa6%22%20stop-opacity%3D%22.95%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22190%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.65%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.59%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2284%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.54%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22106%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.48%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22128%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.43%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.38%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22172%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.32%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22194%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.27%22%20stroke-width%3D%221%22/%3E%3C/svg%3E", "connection": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3dfa6%22%20stop-opacity%3D%22.95%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22190%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.65%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.59%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2284%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.54%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22106%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.48%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22128%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.43%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.38%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22172%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.32%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22194%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.27%22%20stroke-width%3D%221%22/%3E%3C/svg%3E", "play": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3dfa6%22%20stop-opacity%3D%22.95%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d2b57a%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22190%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.65%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.59%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%2284%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.54%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22106%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.48%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22128%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.43%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.38%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22172%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.32%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22194%22%20fill%3D%22none%22%20stroke%3D%22%23e3c88c%22%20stroke-opacity%3D%220.27%22%20stroke-width%3D%221%22/%3E%3C/svg%3E"}, LOGO=["M205,92 A325,325 0 1 0 628,188", "M378,690 L378,612 C378,588 348,572 345,545 C340,500 322,445 320,400 C318,355 338,322 372,268", "M345,543 C290,505 222,455 176,420 C185,450 250,500 345,543", "M347,545 C365,470 420,385 483,350 C495,380 460,450 347,545", "M372,268 C345,225 255,205 200,250 C165,280 172,330 230,338 C290,345 335,315 372,268", "M372,265 C330,240 275,215 258,185 C238,150 260,115 272,95 C285,72 284,45 290,22 C350,40 398,92 406,152 C412,200 395,238 372,265", "M403,205 C450,165 505,138 565,145 C540,205 480,262 375,272"];
+const DEBUG=/[?&]debug=1/.test(location.search);
+const DUR=/[?&]quick=1/.test(location.search)?20:60;
+/* sounds the person can name: label, light wash, line icon, default distance (no mic) */
+const S=[
+ {k:"bird",   n:"Bird",   c:[201,158,72],  r:.62, i:'<path d="M3 14c2.5.3 4.6-.4 6.3-2.2C11 10 12.6 8.6 15 8.6c1.6 0 2.7.8 3.3 1.9L21 11l-2.4 1.1c-.1 3.6-2.9 6.4-7 6.4-2.7 0-4.9-1-6.4-2.6"/><path d="M9.6 12.4c1.6 1.6 3.9 2.1 6.1 1.4"/><circle cx="16.2" cy="10.4" r=".35"/>'},
+ {k:"wind",   n:"Wind",   c:[150,165,135], r:.55, i:'<path d="M3 9h11.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 13h15.5a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 17h6"/>'},
+ {k:"voice",  n:"Voice",  c:[196,140,118], r:.42, i:'<path d="M4.5 6.5h15v9h-8l-4 3v-3h-3z"/><path d="M8 10h8M8 12.6h5"/>'},
+ {k:"traffic",n:"Traffic",c:[128,118,104], r:.72, i:'<path d="M3.5 15.5v-3l2-4.5h13l2 4.5v3z"/><path d="M3.5 12.5h17"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/>'},
+ {k:"water",  n:"Water",  c:[120,150,160], r:.5,  i:'<path d="M12 3.5c3 4 5 6.6 5 9a5 5 0 0 1-10 0c0-2.4 2-5 5-9z"/><path d="M3 20c2-1 3.5-1 5 0s3 1 4 0 3-1 4 0 3 1 5 0"/>'},
+ {k:"breath", n:"Breath", c:[142,150,110], r:.24, i:'<path d="M12 4v7"/><path d="M11.5 9.5C9.5 8 6.5 9 5.5 12.5c-.8 3 0 6 2.5 6.3 2 .2 3.5-1.5 3.5-4.3"/><path d="M12.5 9.5c2-1.5 5-.5 6 3 .8 3 0 6-2.5 6.3-2 .2-3.5-1.5-3.5-4.3"/>'},
+ {k:"hum",    n:"A hum",  c:[170,150,120], r:.36, i:'<path d="M3 12c1.5-3 3-3 4.5 0s3 3 4.5 0 3-3 4.5 0 3 3 4.5 0"/>'},
+ {k:"other",  n:"Other",  c:[184,150,79],  r:.5,  i:'<path d="M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11"/>'}
+];
+const BY=Object.fromEntries(S.map(s=>[s.k,s]));
+/* gentle prompts over the minute: [from second, cue, sub] */
+const PROMPTS=[
+ [0, "Start with the loudest sound you can hear.","Tap it below when you notice it."],
+ [12,"Now find one that is further away.","Outside the room, down the street, up in the sky."],
+ [26,"Listen for the sound under the sounds.","A hum, a fridge, the air, your own breath."],
+ [40,"Find the quietest thing you can hear.","Let your ears reach as far as they can."],
+ [52,"And now, the silence between them.","Just listen. Nothing to do."]
+];
+let mode=null, marks=[], t0=0, raf=0, elapsed=0, ended=false, lastTap=-9, lastEvt=-9;
+let ac=null, stream=null, an=null, tbuf=null, fbuf=null, wake=null;
+let trace=[];          // [{t, lv 0..1, hi 0..1}]
+let floorDb=-70, sm=-90, hist=[], lastT=0, sinceQuiet=0;
+
+/* ---------- canvas map ---------- */
+const cv=$("map"), cx=cv.getContext("2d");
+function fit(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);drawMap(cx,cv.width,{live:mode&&!ended})}
+function rng(seed){let s=seed>>>0||1;return()=>(s=(s*1664525+1013904223)>>>0)/4294967296}
+function blot(g,x,y,rad,col,seed,alpha){
+  const R=rng(seed);
+  g.save();g.globalCompositeOperation="multiply";
+  for(let L=0;L<5;L++){
+    const pts=18,ph=R()*6.28,rr=rad*(.62+.1*L+R()*.08),ox=(R()-.5)*rad*.3,oy=(R()-.5)*rad*.3;
+    g.beginPath();
+    for(let i=0;i<=pts;i++){const a=i/pts*6.283+ph,w=rr*(.82+.3*R());const px=x+ox+Math.cos(a)*w,py=y+oy+Math.sin(a)*w;i?g.lineTo(px,py):g.moveTo(px,py)}
+    g.closePath();
+    const gr=g.createRadialGradient(x+ox,y+oy,rr*.1,x+ox,y+oy,rr);
+    gr.addColorStop(0,`rgba(${col},${alpha*.55})`);gr.addColorStop(.75,`rgba(${col},${alpha*.8})`);gr.addColorStop(1,`rgba(${col},${alpha*1.15})`);
+    g.fillStyle=gr;g.fill();
+  }
+  // pigment speckles
+  for(let i=0;i<10;i++){const a=R()*6.28,d=R()*rad*.9;g.fillStyle=`rgba(${col},${alpha*1.4})`;g.beginPath();g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,rad*(.02+R()*.04),0,6.28);g.fill()}
+  g.restore();
+}
+const iconCache={};
+function iconImg(k){if(iconCache[k])return iconCache[k];const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#7E632E" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">${BY[k].i}</svg>`);im.onload=()=>{if(ended)renderDone();else fit()};return iconCache[k]=im}
+S.forEach(s=>iconImg(s.k));
+function markPos(m,size){
+  const c=size/2,R=size*.39;
+  const a=m.t/DUR*Math.PI*2-Math.PI/2;
+  // with the microphone: louder (for this minute) sits closer to you; without it each kind has its own distance
+  let rf;
+  if(m.lv==null)rf=BY[m.k].r+m.j*.1;
+  else{const L=marks.filter(x=>x.lv!=null).map(x=>x.lv),lo=Math.min(...L),hi=Math.max(...L),n=hi-lo>.05?(m.lv-lo)/(hi-lo):.5;rf=.8-.48*n+m.j*.08}
+  return [c+Math.cos(a)*R*rf,c+Math.sin(a)*R*rf];
+}
+function drawMap(g,size,o={}){
+  const c=size/2,R=size*.46;
+  g.clearRect(0,0,size,size);
+  // paper wash
+  const bg=g.createRadialGradient(c,c*.92,R*.1,c,c,R);bg.addColorStop(0,"rgba(43,46,34,.95)");bg.addColorStop(1,"rgba(26,28,20,.6)");
+  g.fillStyle=bg;g.beginPath();g.arc(c,c,R*.94,0,6.283);g.fill();
+  // outer rings
+  g.strokeStyle="#3a3a28";g.lineWidth=size/600;g.beginPath();g.arc(c,c,R,0,6.283);g.stroke();
+  for(let i=0;i<60;i++){const a=i/60*6.283-Math.PI/2,l=(i%5?.03:.065)*R,r1=R*.955;g.strokeStyle="#B8964F";g.lineWidth=size/(i%5?700:420);g.beginPath();g.moveTo(c+Math.cos(a)*r1,c+Math.sin(a)*r1);g.lineTo(c+Math.cos(a)*(r1-l),c+Math.sin(a)*(r1-l));g.stroke()}
+  // faint distance rings
+  g.setLineDash([size/300,size/120]);g.strokeStyle="rgba(184,150,79,.35)";g.lineWidth=size/900;
+  [.33,.6].forEach(f=>{g.beginPath();g.arc(c,c,R*.85*f,0,6.283);g.stroke()});g.setLineDash([]);
+  // sound trace from the microphone: a fine gold line inside the tick ring
+  if(trace.length>1){
+    const base=R*.87;g.beginPath();
+    trace.forEach((p,i)=>{const a=p.t/DUR*6.283-Math.PI/2,r=base-p.lv*R*.09;const x=c+Math.cos(a)*r,y=c+Math.sin(a)*r;i?g.lineTo(x,y):g.moveTo(x,y)});
+    const gg=g.createLinearGradient(0,0,size,size);gg.addColorStop(0,"#C9A15A");gg.addColorStop(.5,"#A47A38");gg.addColorStop(1,"#C9A15A");
+    g.strokeStyle=gg;g.lineWidth=size/380;g.lineJoin="round";g.stroke();
+  }
+  // progress hand
+  if(o.live){const a=Math.min(1,elapsed/DUR)*6.283-Math.PI/2;g.strokeStyle="rgba(164,122,56,.9)";g.lineWidth=size/260;g.lineCap="round";g.beginPath();g.arc(c,c,R*1.0,-Math.PI/2,a);g.stroke();
+    g.fillStyle="#A47A38";g.beginPath();g.arc(c+Math.cos(a)*R,c+Math.sin(a)*R,size/110,0,6.283);g.fill()}
+  // washes, then icons on top
+  marks.forEach((m,i)=>{const[x,y]=markPos(m,size);const age=o.live?Math.min(1,(performance.now()-m.at)/900):1;
+    blot(g,x,y,size*.068*(.4+.6*age),BY[m.k].c.join(","),m.seed,.11*age)});
+  marks.forEach(m=>{const[x,y]=markPos(m,size),im=iconCache[m.k],s=size*.075;if(im&&im.complete&&im.naturalWidth){g.fillStyle="rgba(26,28,20,.78)";g.beginPath();g.arc(x,y,s*.52,0,6.283);g.fill();g.drawImage(im,x-s/2,y-s/2,s,s)}});
+  // you, at the centre
+  g.fillStyle="#A47A38";g.beginPath();g.arc(c,c,size/120,0,6.283);g.fill();
+  g.strokeStyle="rgba(164,122,56,.6)";g.lineWidth=size/700;g.beginPath();g.arc(c,c,size/48,0,6.283);g.stroke();
+  if(o.labels){g.fillStyle="#7E632E";g.font=`italic ${size*.032}px "Cormorant Garamond",serif`;g.textAlign="center";g.fillText("you",c,c+size*.055)}
+}
+
+/* ---------- sound buttons ---------- */
+S.forEach(s=>{const b=document.createElement("button");b.dataset.k=s.k;b.setAttribute("aria-label",s.n);
+  b.innerHTML=`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${s.i}</svg></span><span>${s.n}</span><span class="n"></span>`;
+  b.addEventListener("click",()=>tap(s.k,b));$("sounds").appendChild(b)});
+function tap(k,b){
+  if(!mode||ended)return;
+  const t=Math.min(DUR-.01,elapsed);
+  const lv=mode==="mic"&&trace.length?Math.max(...trace.filter(p=>p.t>t-2).map(p=>p.lv),0):null;
+  marks.push({k,t,lv,j:Math.random()-.5,seed:(Math.random()*1e9)|0,at:performance.now()});
+  lastTap=t;
+  const n=marks.filter(m=>m.k===k).length;b.querySelector(".n").textContent=n>1?n:"";
+  b.classList.add("hit");setTimeout(()=>b.classList.remove("hit"),500);
+  try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+  setSub(`${BY[k].n} noticed. Keep listening…`,2600);
+}
+
+/* ---------- prompts ---------- */
+let pIdx=-1, subUntil=0, cueT="";
+function cue(t){if(t===cueT)return;cueT=t;const c=$("cue");c.classList.add("fade");setTimeout(()=>{c.textContent=t;c.classList.remove("fade")},350)}
+function setSub(t,ms){$("sub").textContent=t;subUntil=ms?performance.now()+ms:0}
+function prompts(){
+  let i=0;while(i+1<PROMPTS.length&&elapsed>=PROMPTS[i+1][0])i++;
+  if(i!==pIdx){pIdx=i;cue(PROMPTS[i][1]);if(performance.now()>subUntil)setSub(PROMPTS[i][2])}
+  else if(performance.now()>subUntil&&subUntil){subUntil=0;setSub(PROMPTS[i][2])}
+  // gentle nudge if nothing tapped for a while
+  if(!marks.length&&elapsed>9&&elapsed<12&&performance.now()>subUntil)setSub("Any sound at all. There is always something.",3000);
+}
+
+/* ---------- soft chime (made on the device) ---------- */
+function chime(f=528){try{const a=ac||(window.__ch=window.__ch||new (window.AudioContext||window.webkitAudioContext)());a.resume&&a.resume();const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime);g.gain.linearRampToValueAtTime(.12,a.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+2.4);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+2.5)}catch(e){}}
+
+/* ---------- run ---------- */
+function show(v){["vStart","vListen","vDone","vNoMic"].forEach(x=>$(x).hidden=x!==v)}
+function begin(m){
+  mode=m;marks=[];trace=[];elapsed=0;ended=false;pIdx=-1;cueT="";lastTap=-9;lastEvt=-9;hist=[];sm=-90;floorDb=-70;
+  document.querySelectorAll(".sounds .n").forEach(e=>e.textContent="");
+  $("wc").style.opacity=0;$("clock").hidden=false;$("live").hidden=m!=="mic";document.body.classList.add("listening");setTimeout(fit,50);
+  $("dbg").hidden=!(DEBUG&&m==="mic");
+  show("vListen");scrollTo({top:0,behavior:"smooth"});
+  try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>wake=w).catch(()=>{})}catch(e){}
+  chime(528);
+  t0=performance.now();lastT=t0;raf=requestAnimationFrame(loop);
+}
+async function startMic(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){noMic(null);return}
+  const AC=window.AudioContext||window.webkitAudioContext;   // created inside the tap for iOS
+  try{ac=new AC()}catch(e){noMic(e);return}
+  const resumed=ac.resume&&ac.resume().catch(()=>{});
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1},video:false})}
+  catch(e){stopAll();noMic(e);return}
+  await resumed;try{if(ac.state!=="running")await ac.resume()}catch(e){}
+  const src=ac.createMediaStreamSource(stream);
+  const hp=ac.createBiquadFilter();hp.type="highpass";hp.frequency.value=50;
+  an=ac.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.5;
+  src.connect(hp);hp.connect(an);
+  tbuf=new Float32Array(an.fftSize);fbuf=new Float32Array(an.frequencyBinCount);
+  begin("mic");
+}
+function readMic(){
+  an.getFloatTimeDomainData(tbuf);let s=0;for(let i=0;i<tbuf.length;i++)s+=tbuf[i]*tbuf[i];
+  const db=10*Math.log10(s/tbuf.length+1e-12);
+  an.getFloatFrequencyData(fbuf);
+  const hz=ac.sampleRate/an.fftSize;let num=0,den=0;
+  for(let i=Math.ceil(80/hz);i<Math.min(fbuf.length,8000/hz);i++){const p=Math.pow(10,fbuf[i]/10);num+=p*i*hz;den+=p}
+  return [db,den>0?num/den:0];
+}
+let cen=1000;
+function loop(t){
+  raf=requestAnimationFrame(loop);
+  const dt=Math.min(.1,(t-lastT)/1000);lastT=t;
+  elapsed=(t-t0)/1000;
+  if(mode==="mic"&&an){
+    const[db,c]=readMic();
+    sm+=(db>sm?.3:.08)*(db-sm);
+    if(db>-100&&c>0)cen+=.08*(c-cen);
+    hist.push(sm);if(hist.length>600)hist.shift();
+    // the room's own quiet = a low percentile of the last ~10 s
+    const srt=[...hist].sort((a,b)=>a-b);floorDb=srt[Math.floor(srt.length*.15)]??sm;
+    const rel=sm-floorDb, lv=Math.max(0,Math.min(1,rel/30));
+    if(!trace.length||elapsed-trace[trace.length-1].t>.1)trace.push({t:Math.min(elapsed,DUR),lv,hi:cen});
+    const loud=rel>8, high=cen>1800;
+    $("lvLoud").className=loud?"on":"";$("lvLoudT").textContent=rel>16?"louder":loud?"a sound":"quiet";
+    $("lvPitch").className=high?"on":"";$("lvPitchT").textContent=cen<500?"low":high?"high":"middle";
+    // a new sound rose out of the quiet
+    if(rel>10&&elapsed-lastEvt>5&&elapsed-lastTap>2.5&&elapsed>2){lastEvt=elapsed;setSub(high?"Something higher, just now. What was it?":"Something changed, just now. What was it?",3200)}
+    if(rel<3)sinceQuiet+=dt;else sinceQuiet=0;
+    if(sinceQuiet>6&&elapsed-lastEvt>8&&performance.now()>subUntil&&pIdx>=2){lastEvt=elapsed;setSub("It's very quiet now. Listen to the quiet itself.",3500)}
+    if(DEBUG)$("dbg").textContent=`level ${db.toFixed(1)} smooth ${sm.toFixed(1)} floor ${floorDb.toFixed(1)} rel ${rel.toFixed(1)}\ncentroid ${cen.toFixed(0)} Hz  marks ${marks.length}`;
+  }
+  prompts();
+  $("secs").textContent=Math.max(0,Math.ceil(DUR-elapsed));
+  drawMap(cx,cv.width,{live:true});
+  if(elapsed>=DUR)finish();
+}
+function stopAll(){
+  cancelAnimationFrame(raf);raf=0;
+  if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}   // the microphone turns off right away
+  if(ac){try{ac.close()}catch(e){}ac=null}
+  an=null;
+  if(wake){try{wake.release()}catch(e){}wake=null}
+}
+function finish(){
+  ended=true;stopAll();chime(396);
+  $("clock").hidden=true;
+  document.body.classList.remove("listening");renderDone();show("vDone");scrollTo({top:0,behavior:"smooth"});
+}
+function tallyText(){
+  if(!marks.length)return "You listened for a whole minute. Sometimes the quiet is the sound.";
+  const c={};marks.forEach(m=>c[m.k]=(c[m.k]||0)+1);
+  const PL={bird:["a bird","birds"],wind:["the wind","the wind"],voice:["a voice","voices"],traffic:["traffic","traffic"],water:["water","water"],breath:["your own breath","your own breath"],hum:["a hum","a hum"],other:["something else","something else"]};
+  const parts=S.filter(s=>c[s.k]).map(s=>PL[s.k][c[s.k]>1?1:0]);
+  const all=parts.length>1?parts.slice(0,-1).join(", ")+" and "+parts.at(-1):parts[0];
+  return `You noticed ${marks.length} sound${marks.length>1?"s":""}: ${all}.`;
+}
+function renderDone(){
+  fit();drawMap(cx,cv.width,{labels:true});
+  $("tally").textContent=tallyText();
+  $("legend").textContent=mode==="mic"
+    ?"Around the dial: the second you heard each sound. Closer to the centre: louder. The gold line is how loud the room was."
+    :"Around the dial: the second you heard each sound, from the top, like a clock.";
+}
+function noMic(e){
+  const n=e&&e.name;
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(n==="NotAllowedError"||n==="SecurityError"){
+    $("noMicT").textContent="The microphone isn't allowed here.";
+    $("noMicS").textContent=ios?"On iPhone, tap aA in the address bar, then Website Settings, then Microphone: Allow. Or simply listen without it, it works just as well.":"Allow the microphone for this page in your browser settings, or simply listen without it. It works just as well.";
+  }else{
+    $("noMicT").textContent="No microphone is available here.";
+    $("noMicS").textContent="You can listen without it. You name the sounds, the map is drawn the same way.";
+  }
+  show("vNoMic");
+}
+
+/* ---------- share card 1080 x 1350 ---------- */
+async function card(){
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  g.fillStyle="#1A1C14";g.fillRect(0,0,W,H);
+  g.strokeStyle="#B8964F";g.lineWidth=1.5;g.strokeRect(36,36,W-72,H-72);
+  // logo
+  g.save();g.translate(W/2-150,110);g.scale(56/1080,56/1080);g.translate(540,540);g.scale(.92,.92);g.translate(-362.93,-376.05);
+  g.strokeStyle="#A47A38";g.lineWidth=30;g.lineCap="round";g.lineJoin="round";LOGO.forEach(d=>g.stroke(new Path2D(d)));g.restore();
+  g.fillStyle="#7E632E";g.font='400 30px "Cormorant Garamond",serif';g.textAlign="left";g.fillText("Pause to Play",W/2-80,148);
+  g.textAlign="center";g.fillStyle="#efe9da";g.font='500 76px "Cormorant Garamond",serif';g.fillText("My minute of listening",W/2,262);
+  const m=document.createElement("canvas");m.width=m.height=820;drawMap(m.getContext("2d"),820,{labels:true});g.drawImage(m,(W-820)/2,300);
+  g.fillStyle="#7E632E";g.font='italic 400 36px "Cormorant Garamond",serif';
+  wrap(g,tallyText(),W/2,1168,860,44);
+  g.fillStyle="#b9b29d";g.font='300 24px Jost,sans-serif';g.fillText("LISTENING TO SILENCE  ·  PAUSE-TO-PLAY.COM",W/2,1268);
+  return new Promise(r=>c.toBlob(r,"image/png"));
+}
+function wrap(g,t,x,y,max,lh){const w=t.split(" ");let line="",ls=[];w.forEach(x2=>{const s=line?line+" "+x2:x2;if(g.measureText(s).width>max){ls.push(line);line=x2}else line=s});ls.push(line);ls.forEach((l,i)=>g.fillText(l,x,y+(i-(ls.length-1)/2)*lh))}
+$("save").onclick=async()=>{
+  const b=await card();if(!b)return;
+  const f=new File([b],"my-sound-map.png",{type:"image/png"});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"My minute of listening"});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="my-sound-map.png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+};
+
+/* ---------- buttons ---------- */
+function reset(){stopAll();document.body.classList.remove("listening");mode=null;ended=false;marks=[];trace=[];elapsed=0;$("wc").style.opacity=.9;$("clock").hidden=true;fit();show("vStart")}
+$("go").onclick=startMic;
+$("retry").onclick=startMic;
+$("goQuiet").onclick=()=>begin("quiet");
+$("toQuiet").onclick=()=>begin("quiet");
+$("stop").onclick=()=>{if(elapsed>15&&marks.length)finish();else reset()};
+$("again").onclick=()=>{reset();scrollTo({top:0,behavior:"smooth"})};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&mode&&!ended){if(marks.length)finish();else reset()}});
+$("wc").src=WC.stillness;
+addEventListener("resize",()=>{if(!raf)ended?renderDone():fit()});
+fit();
+if(DEBUG)window.__t={card,marks,S,get trace(){return trace},set trace(v){trace=v},finish,begin,drawMap};
+}
+</script>
+<button class="ptp-close" aria-label="Close" onclick="if(window.opener||history.length<2){window.close()}else{history.back()}">&#8592;</button>
+<script>(function(){var T="silence",sent=0;function chk(){var v=document.getElementById('vResult')||document.getElementById('vDone');if(v&&!v.hidden&&getComputedStyle(v).display!=='none'&&v.offsetParent!==null){if(sent)return;sent=1;var t=(v.innerText||'').replace(/\s+/g,' ').trim().slice(0,240);parent.postMessage({ptp:'result',test:T,text:t},'*')}else sent=0}setInterval(chk,1000)})();</script></body></html>
