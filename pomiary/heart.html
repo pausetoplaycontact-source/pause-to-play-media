@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Watch your heart slow down · Pause to Play</title>
+<meta name="description" content="Your phone camera reads your pulse while you breathe slowly, about six breaths a minute. Watch your heart rate rise and fall with each breath.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201080%201080%22%3E%3Crect%20width%3D%221080%22%20height%3D%221080%22%20rx%3D%22240%22%20fill%3D%22%23121309%22/%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F6E7BC%22/%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%23C9A15A%22/%3E%3Cstop%20offset%3D%22.68%22%20stop-color%3D%22%23ECD79F%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A47A38%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform%3D%22translate%28540%20540%29%20scale%28.92%29%20translate%28-362.93%20-376.05%29%22%20fill%3D%22none%22%20stroke%3D%22url%28%23lg%29%22%20stroke-width%3D%2234%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M205%2C92%20A325%2C325%200%201%200%20628%2C188%22/%3E%3Cpath%20d%3D%22M378%2C690%20L378%2C612%20C378%2C588%20348%2C572%20345%2C545%20C340%2C500%20322%2C445%20320%2C400%20C318%2C355%20338%2C322%20372%2C268%22/%3E%3Cpath%20d%3D%22M345%2C543%20C290%2C505%20222%2C455%20176%2C420%20C185%2C450%20250%2C500%20345%2C543%22/%3E%3Cpath%20d%3D%22M347%2C545%20C365%2C470%20420%2C385%20483%2C350%20C495%2C380%20460%2C450%20347%2C545%22/%3E%3Cpath%20d%3D%22M372%2C268%20C345%2C225%20255%2C205%20200%2C250%20C165%2C280%20172%2C330%20230%2C338%20C290%2C345%20335%2C315%20372%2C268%22/%3E%3Cpath%20d%3D%22M372%2C265%20C330%2C240%20275%2C215%20258%2C185%20C238%2C150%20260%2C115%20272%2C95%20C285%2C72%20284%2C45%20290%2C22%20C350%2C40%20398%2C92%20406%2C152%20C412%2C200%20395%2C238%20372%2C265%22/%3E%3Cpath%20d%3D%22M403%2C205%20C450%2C165%20505%2C138%20565%2C145%20C540%2C205%20480%2C262%20375%2C272%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--bg:#121309;--bg2:#1b1d12;--bg3:#0e0f07;--ink:#efe9da;--mut:#b9b29d;--gold:#d2b57a;--gold2:#e3c88c;--line:#3a3a28}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 Jost,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+main{max-width:440px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 22px 40px;text-align:center}
+.back{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;z-index:9;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--gold);font-size:20px;line-height:1}
+.brand{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 0;font:400 17px/1 "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--mut)}
+.brand svg{width:26px;height:26px}
+h1{font:400 38px/1.08 "Cormorant Garamond",serif;margin:18px 0 10px}
+h1 em{color:var(--gold);font-style:italic}
+.lede{color:var(--mut);margin:0 auto 18px;max-width:22em}
+.dial{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:6px auto 0}
+.dial>svg.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring line{stroke:var(--gold)}
+.lens{position:absolute;inset:7%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2b2e22,#1a1c14 70%)}
+.lens video{width:100%;height:100%;object-fit:cover;opacity:.55}
+.lens video.mirror{transform:scaleX(-1)}
+.lens canvas{position:absolute;inset:0;width:100%;height:100%}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.big{font:400 64px/1 "Cormorant Garamond",serif;color:var(--ink)}
+.big small{font:300 15px Jost,sans-serif;color:var(--mut);margin-left:4px}
+.cue{font:italic 400 22px/1.2 "Cormorant Garamond",serif;color:var(--gold2);margin-top:8px;min-height:1.2em}
+.orb{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.55);background:radial-gradient(circle,rgba(243,223,166,.42),rgba(210,181,122,.12) 60%,rgba(210,181,122,0) 72%);transition:transform 5s ease-in-out}
+.msg{min-height:1.5em;color:var(--mut);font-size:14px;margin:12px 0 0}
+.msg.warn{color:#e6b38a}
+.btn{display:inline-block;margin:16px 0 0;padding:14px 28px;border-radius:999px;border:0;background:linear-gradient(135deg,#f6e7bc,#c9a15a 45%,#ecd79f 70%,#a47a38);color:#121309;font-weight:400;letter-spacing:.03em}
+.ghost{display:inline-block;margin:10px 6px 0;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mut);font-size:14px}
+.mode{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);margin:16px 0 0}
+.mode button{border:0;background:none;padding:8px 16px;border-radius:999px;color:var(--mut);font-size:14px}
+.mode button[aria-pressed=true]{background:var(--gold);color:#121309}
+.tips{list-style:none;padding:0;margin:22px 0 0;text-align:left}
+.tips li{border-top:1px solid var(--line);padding:10px 0 10px 24px;position:relative;color:var(--mut);font-size:15px}
+.tips li:before{content:"";position:absolute;left:2px;top:17px;width:9px;height:9px;border-radius:50%;border:1px solid var(--gold)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}
+.res div{border:1px solid var(--line);border-radius:18px;padding:14px 10px;background:var(--bg2)}
+.res b{display:block;font:400 34px/1.1 "Cormorant Garamond",serif;color:var(--gold2)}
+.res span{font-size:13px;color:var(--mut)}
+.why{color:var(--ink);margin:18px 0 0;font:400 20px/1.35 "Cormorant Garamond",serif}
+.fine{color:var(--mut);font-size:12.5px;margin:22px 0 0;opacity:.85}
+.src{color:var(--mut);font-size:13px;margin:12px 0 0}
+[hidden]{display:none!important}
+
+.trace{width:100%;height:120px;display:block;margin:14px 0 0;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.legend{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin:6px 2px 0}
+</style></head><body>
+<button class="back" aria-label="Back" onclick="history.length>1?history.back():window.close()">&#8592;</button>
+<main>
+<p class="brand"><svg viewBox="0 0 1080 1080" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E7BC"/><stop offset=".42" stop-color="#C9A15A"/><stop offset=".68" stop-color="#ECD79F"/><stop offset="1" stop-color="#A47A38"/></linearGradient></defs><g transform="translate(540 540) scale(.92) translate(-362.93 -376.05)" fill="none" stroke="url(#lg)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M205,92 A325,325 0 1 0 628,188"/><path d="M378,690 L378,612 C378,588 348,572 345,545 C340,500 322,445 320,400 C318,355 338,322 372,268"/><path d="M345,543 C290,505 222,455 176,420 C185,450 250,500 345,543"/><path d="M347,545 C365,470 420,385 483,350 C495,380 460,450 347,545"/><path d="M372,268 C345,225 255,205 200,250 C165,280 172,330 230,338 C290,345 335,315 372,268"/><path d="M372,265 C330,240 275,215 258,185 C238,150 260,115 272,95 C285,72 284,45 290,22 C350,40 398,92 406,152 C412,200 395,238 372,265"/><path d="M403,205 C450,165 505,138 565,145 C540,205 480,262 375,272"/></g></svg>Pause to Play</p>
+<h1>Watch your heart <em>slow down</em></h1>
+<p class="lede" id="lede">Your camera reads your pulse while you breathe slowly. Watch your heart rise and fall with every breath.</p>
+
+<div class="dial"><svg class="ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="#d2b57a" stroke-opacity=".7" stroke-width=".8"/><g id="ticks"></g><circle id="prog" cx="100" cy="100" r="96" fill="none" stroke="#e3c88c" stroke-width="2.2" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)" stroke-linecap="round"/></svg>
+ <div class="lens"><video id="vid" playsinline muted hidden></video><div class="orb" id="orb"></div></div>
+ <div class="center"><div class="big" id="bpm">--<small>bpm</small></div><div class="cue" id="cue"></div><div class="msg" id="time" style="margin-top:4px"></div></div>
+</div>
+
+<canvas class="trace" id="trace" hidden></canvas>
+<div class="legend" id="legend" hidden><span>Normal breathing</span><span>Slow breathing</span></div>
+<p class="msg" id="msg"></p>
+
+<section id="vStart">
+ <div class="mode" role="group" aria-label="How to measure"><button id="mFinger" aria-pressed="true">Fingertip</button><button id="mFace" aria-pressed="false">Face</button></div><br>
+ <button class="btn" id="go">Begin, about 3 minutes</button>
+ <ul class="tips" id="tipsFinger"><li>Rest your fingertip lightly over the back camera and the flash. Don't press.</li><li>Sit down and rest your hand on a table, so it stays still.</li><li>First 40 seconds you breathe normally. Then the light guides you to breathe slowly, about six breaths a minute.</li></ul>
+ <ul class="tips" id="tipsFace" hidden><li>Sit facing a window or a lamp, so your face is evenly lit.</li><li>Hold the phone still, about an arm's length away, face in the circle.</li><li>First 40 seconds you breathe normally. Then the light guides you to breathe slowly, about six breaths a minute.</li></ul>
+</section>
+
+<section id="vRun" hidden><button class="ghost" id="stop">Stop</button></section>
+
+<section id="vResult" hidden>
+ <div class="res"><div><b id="rWave">--</b><span>heart wave, bpm<br>normal → slow breathing</span></div><div><b id="rHr">--</b><span>average pulse, bpm<br>start → end</span></div></div>
+ <p class="why" id="why"></p>
+ <button class="btn" id="again">Measure again</button>
+</section>
+
+<section id="vNoCam" hidden><p class="why" id="noCamText"></p><button class="ghost" id="retry">Try again</button></section>
+
+<p class="src">Breathing at about six breaths a minute makes your heart rate rise as you breathe in and fall as you breathe out, much more strongly than normal breathing. That wave is a sign of your calming nervous system at work. Lehrer &amp; Gevirtz 2014, Frontiers in Psychology.</p>
+<p class="fine">Indicative camera reading, not medical. Everything is measured on your phone and nothing is sent anywhere.</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const BASE=40,SLOW=120,WARM=3,IN=5,OUT=6,CYC=IN+OUT,FS=30;
+let mode="finger",stream=null,track=null,running=false,samples=[],t0=0,lastCalc=0,beats=[],hrSpec=null;
+const vid=$("vid"),work=document.createElement("canvas"),wctx=work.getContext("2d",{willReadFrequently:true});
+{let s="";for(let i=0;i<60;i++){const a=i/60*2*Math.PI,l=i%5?3:7,r1=88,r2=88-l;s+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}" stroke-width="${i%5?.5:.9}"/>`}$("ticks").innerHTML=s}
+const setProg=p=>$("prog").setAttribute("stroke-dasharray",`${Math.max(0,Math.min(100,p*100))} 100`);
+const show=v=>["vStart","vRun","vResult","vNoCam"].forEach(x=>$(x).hidden=x!==v);
+const msg=(t,w)=>{$("msg").textContent=t||"";$("msg").className="msg"+(w?" warn":"")};
+function setMode(m){mode=m;$("mFinger").setAttribute("aria-pressed",m==="finger");$("mFace").setAttribute("aria-pressed",m==="face");$("tipsFinger").hidden=m!=="finger";$("tipsFace").hidden=m!=="face"}
+$("mFinger").onclick=()=>setMode("finger");$("mFace").onclick=()=>setMode("face");
+
+async function openCam(){
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:mode==="face"?"user":{ideal:"environment"},width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}}})}
+  catch(e){stream=null;const n=e&&e.name;$("noCamText").textContent=n==="NotAllowedError"||n==="SecurityError"?"Camera access was not allowed. Allow the camera for this page in your browser and try again.":"No camera is available on this screen. Open this page on your phone.";show("vNoCam");msg("");return false}
+  track=stream.getVideoTracks()[0];vid.srcObject=stream;vid.classList.toggle("mirror",mode==="face");vid.hidden=false;
+  try{await vid.play()}catch(e){}
+  if(mode==="finger"){try{await track.applyConstraints({advanced:[{torch:true}]})}catch(e){}}
+  return true;
+}
+function closeCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;track=null}vid.srcObject=null;vid.hidden=true}
+
+function grab(){
+  const W=64,H=48;work.width=W;work.height=H;wctx.drawImage(vid,0,0,W,H);
+  const d=wctx.getImageData(0,0,W,H).data;let r=0,g=0,b=0,n=0,tot=0,lum=0;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,R=d[i],G=d[i+1],B=d[i+2];lum+=.299*R+.587*G+.114*B;
+    if(mode==="face"){const ex=(x/W-.5)/.26,ey=(y/H-.47)/.36;if(ex*ex+ey*ey>1)continue;tot++;const Y=.299*R+.587*G+.114*B,Cb=128-.1687*R-.3313*G+.5*B,Cr=128+.5*R-.4187*G-.0813*B;if(Cr<135||Cr>175||Cb<80||Cb>130||Y<40)continue}else tot++;
+    r+=R;g+=G;b+=B;n++}
+  return {n,frac:tot?n/tot:0,lum:lum/(W*H),r:n?r/n:0,g:n?g/n:0,b:n?b/n:0};
+}
+function uniform(s){const t0=s[0].t,t1=s[s.length-1].t,N=Math.floor((t1-t0)*FS),o={t0,r:[],g:[],b:[]};let j=0;
+  for(let k=0;k<N;k++){const t=t0+k/FS;while(j<s.length-2&&s[j+1].t<t)j++;const a=s[j],c=s[j+1],f=c.t>a.t?(t-a.t)/(c.t-a.t):0;o.r.push(a.r+(c.r-a.r)*f);o.g.push(a.g+(c.g-a.g)*f);o.b.push(a.b+(c.b-a.b)*f)}return o}
+function pos(u){const N=u.r.length,L=Math.round(1.6*FS),h=new Array(N).fill(0);
+  for(let n=0;n+L<=N;n+=1){let mr=0,mg=0,mb=0;for(let k=n;k<n+L;k++){mr+=u.r[k];mg+=u.g[k];mb+=u.b[k]}mr/=L;mg/=L;mb/=L;
+    const s1=[],s2=[];for(let k=n;k<n+L;k++){const R=u.r[k]/mr,G=u.g[k]/mg,B=u.b[k]/mb;s1.push(G-B);s2.push(G+B-2*R)}
+    const sd=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)||1e-9};
+    const al=sd(s1)/sd(s2);const hh=s1.map((v,i)=>v+al*s2[i]);const m=hh.reduce((x,y)=>x+y,0)/L;for(let k=0;k<L;k++)h[n+k]+=hh[k]-m}return h}
+function movAvg(x,w){const o=new Array(x.length);let s=0,q=[];const c=[0];for(let i=0;i<x.length;i++)c.push(c[i]+x[i]);for(let i=0;i<x.length;i++){const a=Math.max(0,i-w),b=Math.min(x.length,i+w+1);o[i]=(c[b]-c[a])/(b-a)}return o}
+function spectral(sig){const N=sig.length;let best=0,bb=0;for(let bpm=45;bpm<=170;bpm+=1){const f=bpm/60;let re=0,im=0;for(let n=0;n<N;n++){const w=.5-.5*Math.cos(2*Math.PI*n/(N-1)),a=2*Math.PI*f*n/FS;re+=sig[n]*w*Math.cos(a);im-=sig[n]*w*Math.sin(a)}const p=re*re+im*im;if(p>best){best=p;bb=bpm}}return bb}
+function analyse(){
+  if(samples.length<FS*6)return;
+  const u=uniform(samples);let sig=mode==="face"?pos(u):u.r.map((v,i)=>-(v*.7+u.g[i]*.3));
+  sig=sig.map((v,i)=>v-0);const lo=movAvg(sig,Math.round(FS*.6));sig=sig.map((v,i)=>v-lo[i]);sig=movAvg(sig,1);
+  hrSpec=spectral(sig.slice(-FS*10));
+  const half=Math.max(5,Math.round(FS*30/Math.max(50,hrSpec)));
+  const pk=[];for(let i=half;i<sig.length-half;i++){let ok=sig[i]>0;for(let k=i-half;ok&&k<=i+half;k++)if(sig[k]>sig[i])ok=false;if(ok){const a=sig[i-1],b=sig[i],c=sig[i+1],d=(a-c)/(2*(a-2*b+c)||1);pk.push(u.t0+(i+(isFinite(d)?Math.max(-.5,Math.min(.5,d)):0))/FS)}}
+  const out=[];for(let i=1;i<pk.length;i++){const ibi=pk[i]-pk[i-1],hr=60/ibi;if(hr<40||hr>180)continue;out.push({t:pk[i],hr})}
+  const clean=[];for(let i=0;i<out.length;i++){const win=out.slice(Math.max(0,i-4),i+5).map(o=>o.hr).sort((a,b)=>a-b),med=win[win.length>>1];if(Math.abs(out[i].hr-med)/med<.18)clean.push(out[i])}
+  beats=clean;
+}
+function swing(a,b){const v=beats.filter(o=>o.t>=a&&o.t<b).map(o=>o.hr);if(v.length<5)return null;return Math.max(...v)-Math.min(...v)}
+function avg(a,b){const v=beats.filter(o=>o.t>=a&&o.t<b).map(o=>o.hr);return v.length>=5?v.reduce((x,y)=>x+y,0)/v.length:null}
+function waves(a,b,step){const o=[];for(let s=a;s+CYC<=b;s+=step){const w=swing(s,s+CYC);if(w!==null)o.push(w)}if(!o.length)return null;o.sort((x,y)=>x-y);return o[o.length>>1]}
+function drawTrace(now){
+  const c=$("trace"),dpr=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(!W)return;c.width=W*dpr;c.height=H*dpr;const x=c.getContext("2d");x.scale(dpr,dpr);
+  const T=WARM+BASE+SLOW,X=t=>(t/T)*W;
+  x.fillStyle="rgba(210,181,122,.07)";for(let s=WARM+BASE;s<T;s+=CYC)x.fillRect(X(s),0,X(s+IN)-X(s),H);
+  x.strokeStyle="#3a3a28";x.beginPath();x.moveTo(X(WARM+BASE),0);x.lineTo(X(WARM+BASE),H);x.stroke();
+  if(beats.length<3)return;const v=beats.map(o=>o.hr),lo=Math.min(...v)-3,hi=Math.max(...v)+3,Y=h=>H-8-(h-lo)/(hi-lo||1)*(H-16);
+  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,"#a47a38");g.addColorStop(.5,"#e3c88c");g.addColorStop(1,"#c9a15a");
+  x.strokeStyle=g;x.lineWidth=1.8;x.lineJoin="round";x.beginPath();
+  beats.forEach((o,i)=>{const p=i?(beats[i-1].hr+o.hr*2+(beats[i+1]||o).hr)/4:o.hr;i?x.lineTo(X(o.t),Y(p)):x.moveTo(X(o.t),Y(p))});x.stroke();
+}
+function start(){
+  show("vRun");$("lede").textContent="Stay still. First, just breathe normally.";$("trace").hidden=false;$("legend").hidden=false;
+  samples=[];beats=[];hrSpec=null;t0=performance.now()/1000;lastCalc=0;running=true;let bad=0,face=0;
+  const orb=$("orb");orb.style.transitionDuration="1s";orb.style.transform="translate(-50%,-50%) scale(.55)";let phase=-1;
+  const tick=()=>{
+    if(!running)return;const t=performance.now()/1000-t0,T=WARM+BASE+SLOW;
+    if(vid.readyState>=2){const s=grab();if(s.lum<40)bad++;else bad=Math.max(0,bad-1);if(mode==="face"&&s.frac<.25)face++;else face=Math.max(0,face-1);if(t>WARM&&s.n>20)samples.push({t,r:s.r,g:s.g,b:s.b})}
+    setProg(t/T);
+    if(t<WARM){$("cue").textContent="Hold still";}
+    else if(t<WARM+BASE){$("cue").textContent="Breathe normally";const l=Math.ceil(WARM+BASE-t);$("time").textContent="Slow breathing starts in "+l+" s"}
+    else{const c=(t-WARM-BASE)%CYC,ph=c<IN?0:1;if(ph!==phase){phase=ph;orb.style.transitionDuration=(ph?OUT:IN)+"s";orb.style.transform="translate(-50%,-50%) scale("+(ph?.55:1.7)+")";$("cue").textContent=ph?"Breathe out, slowly":"Breathe in";$("lede").textContent="Follow the light. In for 5, out for 6."}
+      const l=Math.ceil(T-t);$("time").textContent=Math.floor(l/60)+":"+String(l%60).padStart(2,"0")}
+    if(bad>25)msg(mode==="finger"?"Cover the camera and the flash fully with your fingertip.":"A little more light, please.",true);
+    else if(face>25)msg("Bring your face into the circle and hold still.",true);else msg("");
+    if(t-lastCalc>1&&t>WARM+8){lastCalc=t;analyse();drawTrace(t);const last=beats.slice(-3);$("bpm").innerHTML=(last.length?Math.round(last.reduce((a,o)=>a+o.hr,0)/last.length):"--")+"<small>bpm</small>"}
+    if(t>=T){finish();return}
+    vid.requestVideoFrameCallback?vid.requestVideoFrameCallback(tick):requestAnimationFrame(tick);
+  };
+  tick();
+}
+function finish(){
+  running=false;analyse();drawTrace();closeCam();setProg(1);$("cue").textContent="";$("time").textContent="";
+  $("orb").style.transitionDuration="2s";$("orb").style.transform="translate(-50%,-50%) scale(.55)";
+  const b0=WARM,b1=WARM+BASE,s1=b1+CYC,s2=WARM+BASE+SLOW;
+  const wb=waves(b0,b1,CYC/2),ws=waves(s1,s2,CYC),ha=avg(b0,b1),hb=avg(s2-40,s2);
+  const n=beats.length,exp=(s2-b0)*(hrSpec||70)/60;
+  show("vResult");msg("");
+  if(wb===null||ws===null||n<exp*.5){$("rWave").textContent="--";$("rHr").textContent=ha&&hb?Math.round(ha)+" → "+Math.round(hb):"--";$("why").textContent="The signal was too faint to see your heart wave. Try again with more light, and keep your hand or face very still.";$("lede").textContent="Almost. Let's try once more.";return}
+  $("rWave").textContent=Math.round(wb)+" → "+Math.round(ws);$("rHr").textContent=Math.round(ha)+" → "+Math.round(hb);
+  $("bpm").innerHTML=Math.round(ws)+"<small>bpm wave</small>";$("lede").textContent="Your heart, before and during slow breathing.";
+  const txt=ws>=wb*1.3+1?`With slow breathing, your heart wave grew from ${Math.round(wb)} to ${Math.round(ws)} beats a minute. Your heart sped up a little with each breath in and slowed down with each breath out. That is your body switching into calm.`:`Your heart wave stayed about the same today, ${Math.round(wb)} and ${Math.round(ws)} beats a minute. Stillness and good light help the camera see it. Try again another time, the pause still counts.`;
+  $("why").textContent=txt;
+  try{parent.postMessage({ptp:"result",test:"heart",text:"Heart wave "+Math.round(wb)+" → "+Math.round(ws)+" bpm, pulse "+Math.round(ha)+" → "+Math.round(hb)},"*")}catch(e){}
+}
+$("go").onclick=async()=>{msg("Opening the camera…");if(await openCam())start()};
+$("stop").onclick=()=>{running=false;closeCam();setProg(0);show("vStart");$("cue").textContent="";$("time").textContent="";$("trace").hidden=true;$("legend").hidden=true;msg("")};
+$("again").onclick=()=>{show("vStart");setProg(0);$("bpm").innerHTML="--<small>bpm</small>";$("trace").hidden=true;$("legend").hidden=true;$("lede").textContent="Your camera reads your pulse while you breathe slowly. Watch your heart rise and fall with every breath."};
+$("retry").onclick=()=>{show("vStart");msg("")};
+window.addEventListener("pagehide",closeCam);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&running){$("stop").onclick();msg("Stopped because you left the page.",true)}});
+}
+</script></body></html>

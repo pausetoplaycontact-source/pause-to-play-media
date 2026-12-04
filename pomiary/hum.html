@@ -1,0 +1,155 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hum it out · Pause to Play</title>
+<meta name="description" content="Breathe in through your nose, then hum. Your phone listens, and a golden flower opens with every long, steady hum.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201080%201080%22%3E%3Crect%20width%3D%221080%22%20height%3D%221080%22%20rx%3D%22240%22%20fill%3D%22%23121309%22/%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F6E7BC%22/%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%23C9A15A%22/%3E%3Cstop%20offset%3D%22.68%22%20stop-color%3D%22%23ECD79F%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A47A38%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform%3D%22translate%28540%20540%29%20scale%28.92%29%20translate%28-362.93%20-376.05%29%22%20fill%3D%22none%22%20stroke%3D%22url%28%23lg%29%22%20stroke-width%3D%2234%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M205%2C92%20A325%2C325%200%201%200%20628%2C188%22/%3E%3Cpath%20d%3D%22M378%2C690%20L378%2C612%20C378%2C588%20348%2C572%20345%2C545%20C340%2C500%20322%2C445%20320%2C400%20C318%2C355%20338%2C322%20372%2C268%22/%3E%3Cpath%20d%3D%22M345%2C543%20C290%2C505%20222%2C455%20176%2C420%20C185%2C450%20250%2C500%20345%2C543%22/%3E%3Cpath%20d%3D%22M347%2C545%20C365%2C470%20420%2C385%20483%2C350%20C495%2C380%20460%2C450%20347%2C545%22/%3E%3Cpath%20d%3D%22M372%2C268%20C345%2C225%20255%2C205%20200%2C250%20C165%2C280%20172%2C330%20230%2C338%20C290%2C345%20335%2C315%20372%2C268%22/%3E%3Cpath%20d%3D%22M372%2C265%20C330%2C240%20275%2C215%20258%2C185%20C238%2C150%20260%2C115%20272%2C95%20C285%2C72%20284%2C45%20290%2C22%20C350%2C40%20398%2C92%20406%2C152%20C412%2C200%20395%2C238%20372%2C265%22/%3E%3Cpath%20d%3D%22M403%2C205%20C450%2C165%20505%2C138%20565%2C145%20C540%2C205%20480%2C262%20375%2C272%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--bg:#121309;--bg2:#1b1d12;--bg3:#0e0f07;--ink:#efe9da;--mut:#b9b29d;--gold:#d2b57a;--gold2:#e3c88c;--line:#3a3a28}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 Jost,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+main{max-width:440px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 22px 40px;text-align:center}
+.back{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;z-index:9;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--gold);font-size:20px;line-height:1}
+.brand{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 0;font:400 17px/1 "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--mut)}
+.brand svg{width:26px;height:26px}
+h1{font:400 38px/1.08 "Cormorant Garamond",serif;margin:18px 0 10px}
+h1 em{color:var(--gold);font-style:italic}
+.lede{color:var(--mut);margin:0 auto 18px;max-width:22em}
+.dial{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:6px auto 0}
+.dial>svg.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring line{stroke:var(--gold)}
+.lens{position:absolute;inset:7%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2b2e22,#1a1c14 70%)}
+.lens video{width:100%;height:100%;object-fit:cover;opacity:.55}
+.lens video.mirror{transform:scaleX(-1)}
+.lens canvas{position:absolute;inset:0;width:100%;height:100%}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.big{font:400 64px/1 "Cormorant Garamond",serif;color:var(--ink)}
+.big small{font:300 15px Jost,sans-serif;color:var(--mut);margin-left:4px}
+.cue{font:italic 400 22px/1.2 "Cormorant Garamond",serif;color:var(--gold2);margin-top:8px;min-height:1.2em}
+.orb{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.55);background:radial-gradient(circle,rgba(243,223,166,.42),rgba(210,181,122,.12) 60%,rgba(210,181,122,0) 72%);transition:transform 5s ease-in-out}
+.msg{min-height:1.5em;color:var(--mut);font-size:14px;margin:12px 0 0}
+.msg.warn{color:#e6b38a}
+.btn{display:inline-block;margin:16px 0 0;padding:14px 28px;border-radius:999px;border:0;background:linear-gradient(135deg,#f6e7bc,#c9a15a 45%,#ecd79f 70%,#a47a38);color:#121309;font-weight:400;letter-spacing:.03em}
+.ghost{display:inline-block;margin:10px 6px 0;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mut);font-size:14px}
+.mode{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);margin:16px 0 0}
+.mode button{border:0;background:none;padding:8px 16px;border-radius:999px;color:var(--mut);font-size:14px}
+.mode button[aria-pressed=true]{background:var(--gold);color:#121309}
+.tips{list-style:none;padding:0;margin:22px 0 0;text-align:left}
+.tips li{border-top:1px solid var(--line);padding:10px 0 10px 24px;position:relative;color:var(--mut);font-size:15px}
+.tips li:before{content:"";position:absolute;left:2px;top:17px;width:9px;height:9px;border-radius:50%;border:1px solid var(--gold)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}
+.res div{border:1px solid var(--line);border-radius:18px;padding:14px 10px;background:var(--bg2)}
+.res b{display:block;font:400 34px/1.1 "Cormorant Garamond",serif;color:var(--gold2)}
+.res span{font-size:13px;color:var(--mut)}
+.why{color:var(--ink);margin:18px 0 0;font:400 20px/1.35 "Cormorant Garamond",serif}
+.fine{color:var(--mut);font-size:12.5px;margin:22px 0 0;opacity:.85}
+.src{color:var(--mut);font-size:13px;margin:12px 0 0}
+[hidden]{display:none!important}
+
+.lvl{width:60%;height:3px;margin:14px auto 0;border-radius:3px;background:var(--line);overflow:hidden}
+.lvl i{display:block;height:100%;width:0;background:var(--gold);transition:width .1s}
+.count{display:flex;justify-content:center;gap:8px;margin:14px 0 0}
+.count i{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold)}
+.count i.on{background:var(--gold)}
+</style></head><body>
+<button class="back" aria-label="Back" onclick="history.length>1?history.back():window.close()">&#8592;</button>
+<main>
+<p class="brand"><svg viewBox="0 0 1080 1080" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E7BC"/><stop offset=".42" stop-color="#C9A15A"/><stop offset=".68" stop-color="#ECD79F"/><stop offset="1" stop-color="#A47A38"/></linearGradient></defs><g transform="translate(540 540) scale(.92) translate(-362.93 -376.05)" fill="none" stroke="url(#lg)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M205,92 A325,325 0 1 0 628,188"/><path d="M378,690 L378,612 C378,588 348,572 345,545 C340,500 322,445 320,400 C318,355 338,322 372,268"/><path d="M345,543 C290,505 222,455 176,420 C185,450 250,500 345,543"/><path d="M347,545 C365,470 420,385 483,350 C495,380 460,450 347,545"/><path d="M372,268 C345,225 255,205 200,250 C165,280 172,330 230,338 C290,345 335,315 372,268"/><path d="M372,265 C330,240 275,215 258,185 C238,150 260,115 272,95 C285,72 284,45 290,22 C350,40 398,92 406,152 C412,200 395,238 372,265"/><path d="M403,205 C450,165 505,138 565,145 C540,205 480,262 375,272"/></g></svg>Pause to Play</p>
+<h1>Hum it <em>out</em></h1>
+<p class="lede" id="lede">Breathe in through your nose, then hum, mmm, for as long as feels easy. Every long, steady hum opens the flower a little more.</p>
+
+<div class="dial"><svg class="ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="#d2b57a" stroke-opacity=".7" stroke-width=".8"/><g id="ticks"></g><circle id="prog" cx="100" cy="100" r="96" fill="none" stroke="#e3c88c" stroke-width="2.2" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)" stroke-linecap="round"/></svg>
+ <div class="lens"><canvas id="bloom"></canvas></div>
+ <div class="center"><div class="big" id="sec" hidden>0<small>s</small></div><div class="cue" id="cue"></div></div>
+</div>
+<div class="lvl" id="lvl" hidden><i id="lvlI"></i></div>
+<div class="count" id="count" hidden></div>
+<p class="msg" id="msg"></p>
+
+<section id="vStart"><button class="btn" id="go">Begin, about 2 minutes</button>
+ <ul class="tips"><li>Hold the phone in your lap or on the table in front of you, a hand's width or two away.</li><li>Breathe in gently through your nose. Then close your lips and hum, low and easy, until your breath runs out.</li><li>No need to be loud. Steady is what opens the flower. A quiet room works best.</li></ul>
+</section>
+<section id="vRun" hidden><button class="ghost" id="stop">Finish</button></section>
+<section id="vResult" hidden>
+ <div class="res"><div><b id="rN">--</b><span>long hums</span></div><div><b id="rL">--</b><span>longest hum, seconds</span></div></div>
+ <p class="why" id="why"></p>
+ <button class="btn" id="again">Hum again</button>
+</section>
+<section id="vNoMic" hidden><p class="why" id="noMicText"></p><button class="ghost" id="retry">Try again</button></section>
+
+<p class="src">Humming raised the nitric oxide in the nose about fifteen times compared with breathing out quietly. Nitric oxide helps keep the airways and sinuses healthy. Weitzberg &amp; Lundberg 2002, American Journal of Respiratory and Critical Care Medicine.</p>
+<p class="fine">Indicative, not medical. The microphone only listens on your phone. Nothing is recorded or sent anywhere.</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const TOTAL=120,GOAL=8,MINH=3;
+let ac=null,stream=null,an=null,buf=null,running=false,t0=0,noise=0,cal=[],humOn=false,humStart=0,lastHum=0,onCnt=0,offCnt=0,hums=[],petals=[],raf=0;
+{let s="";for(let i=0;i<60;i++){const a=i/60*2*Math.PI,l=i%5?3:7,r1=88,r2=88-l;s+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}" stroke-width="${i%5?.5:.9}"/>`}$("ticks").innerHTML=s}
+const setProg=p=>$("prog").setAttribute("stroke-dasharray",`${Math.max(0,Math.min(100,p*100))} 100`);
+const show=v=>["vStart","vRun","vResult","vNoMic"].forEach(x=>$(x).hidden=x!==v);
+const msg=(t,w)=>{$("msg").textContent=t||"";$("msg").className="msg"+(w?" warn":"")};
+const COLS=[[227,200,140],[243,223,166],[201,161,90],[236,215,159],[164,122,56]];
+function canvasSize(){const c=$("bloom"),d=devicePixelRatio||1,W=c.clientWidth;c.width=W*d;c.height=W*d;return c}
+function draw(cur){
+  const c=$("bloom"),x=c.getContext("2d"),S=c.width,R=S/2;x.clearRect(0,0,S,S);x.globalCompositeOperation="lighter";
+  const petal=(ang,len,wid,col,a,off)=>{x.save();x.translate(R,R);x.rotate(ang);x.translate(R*off+len/2,0);x.scale(1,wid/len);const g=x.createRadialGradient(0,0,0,0,0,len/2);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.55,`rgba(${col},${a*.55})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.beginPath();x.arc(0,0,len/2,0,7);x.fill();x.restore()};
+  const t=performance.now()/1000;
+  petals.forEach((p,i)=>{const k=Math.min(1,p.grow),ang=i/GOAL*Math.PI*2-Math.PI/2+Math.sin(t*.4+i)*.02;
+    petal(ang,R*(.5+.32*k),R*(.26+.1*k),p.col.join(","),.5,.04);petal(ang,R*(.34+.2*k),R*(.14+.05*k),"246,231,188",.35,.06)});
+  const core=Math.min(1,cur/8),g=x.createRadialGradient(R,R,0,R,R,R*(.2+.45*core));g.addColorStop(0,`rgba(246,231,188,${.45+.4*core})`);g.addColorStop(.5,`rgba(210,181,122,${.18+.2*core})`);g.addColorStop(1,"rgba(210,181,122,0)");x.fillStyle=g;x.beginPath();x.arc(R,R,R,0,7);x.fill();
+  if(cur>0){const k=Math.min(1,cur/12);petal(hums.length/GOAL*Math.PI*2-Math.PI/2,R*(.2+.6*k),R*(.12+.14*k),"227,200,140",.25+.2*Math.sin(t*3)**2,.04)}
+  x.globalCompositeOperation="source-over";
+}
+function pitchClarity(){
+  an.getFloatTimeDomainData(buf);const N=buf.length,sr=ac.sampleRate;let rms=0;for(let i=0;i<N;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/N);
+  const lo=Math.floor(sr/420),hi=Math.floor(sr/70);let e0=0;for(let i=0;i<N-hi;i+=2)e0+=buf[i]*buf[i];
+  let best=0,lag=0;for(let L=lo;L<=hi;L+=2){let s=0,e1=0;for(let i=0;i<N-hi;i+=2){s+=buf[i]*buf[i+L];e1+=buf[i+L]*buf[i+L]}const c=s/Math.sqrt(e0*e1||1);if(c>best){best=c;lag=L}}
+  return {rms,clar:best,f:lag?sr/lag:0};
+}
+async function openMic(){
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch(e){const n=e&&e.name;$("noMicText").textContent=n==="NotAllowedError"||n==="SecurityError"?"Microphone access was not allowed. Allow the microphone for this page in your browser and try again.":"No microphone is available on this screen. Open this page on your phone.";show("vNoMic");msg("");return false}
+  ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();
+  const src=ac.createMediaStreamSource(stream),hp=ac.createBiquadFilter();hp.type="highpass";hp.frequency.value=60;const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1200;
+  an=ac.createAnalyser();an.fftSize=2048;buf=new Float32Array(an.fftSize);src.connect(hp);hp.connect(lp);lp.connect(an);return true;
+}
+function closeMic(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(ac){ac.close();ac=null}}
+function counter(){$("count").innerHTML=Array.from({length:GOAL},(_,i)=>`<i class="${i<hums.length?"on":""}"></i>`).join("")}
+function start(){
+  show("vRun");canvasSize();running=true;t0=performance.now()/1000;cal=[];noise=0;humOn=false;hums=[];petals=[];onCnt=offCnt=0;lastHum=0;
+  $("lvl").hidden=false;$("count").hidden=false;counter();$("lede").textContent="Stay quiet for a moment while I listen to the room.";
+  const loop=()=>{
+    if(!running)return;const now=performance.now()/1000,t=now-t0;const p=pitchClarity();
+    if(t<2){cal.push(p.rms);$("cue").textContent="Listening…";setProg(0);draw(0);raf=requestAnimationFrame(loop);return}
+    if(!noise){cal.sort((a,b)=>a-b);noise=Math.max(cal[cal.length>>1]||0,.0015);$("lede").textContent="Breathe in through your nose. Then hum, mmm."}
+    const lv=Math.min(1,p.rms/(noise*12));$("lvlI").style.width=(lv*100)+"%";
+    const voiced=p.rms>noise*3.2&&p.clar>.72&&p.f>70&&p.f<420;
+    if(voiced){onCnt++;offCnt=0}else{offCnt++;onCnt=0}
+    if(!humOn&&onCnt>=6){humOn=true;humStart=now}
+    if(humOn&&offCnt>=14){humOn=false;const d=now-humStart-offCnt/60;if(d>=MINH){hums.push(d);petals.push({ang:petals.length*2.399+.3,col:COLS[petals.length%COLS.length],grow:0,target:Math.min(1,d/12)});counter();$("cue").textContent=d>=10?"Beautiful. Breathe in again":"Lovely. Breathe in again"}else $("cue").textContent="Breathe in, then a longer hum"}
+    const cur=humOn?now-humStart:0;$("sec").hidden=!humOn;if(humOn){$("sec").innerHTML=Math.floor(cur)+"<small>s</small>";$("cue").textContent="Mmm… keep going"}
+    else if(!hums.length&&$("cue").textContent==="Listening…")$("cue").textContent="Breathe in, then hum";
+    petals.forEach(q=>{if(q.grow<q.target)q.grow+=.01});
+    draw(cur);setProg((t-2)/TOTAL);
+    if(!humOn&&(t-2>=TOTAL||hums.length>=GOAL)){finish();return}
+    raf=requestAnimationFrame(loop);
+  };
+  loop();
+}
+function finish(){
+  running=false;cancelAnimationFrame(raf);closeMic();petals.forEach(q=>q.grow=q.target);draw(0);setProg(1);
+  $("lvl").hidden=true;$("sec").hidden=true;$("cue").textContent="";show("vResult");
+  const n=hums.length,L=n?Math.max(...hums):0;$("rN").textContent=n;$("rL").textContent=n?Math.round(L):"--";
+  $("lede").textContent=n?"Your flower, hummed into bloom.":"The flower is waiting for you.";
+  $("why").textContent=!n?"I couldn't hear a steady hum. Try a lower, steadier mmm, with the phone a little closer.":n>=GOAL?`${n} long hums, the longest ${Math.round(L)} seconds. Every one of them was a slow breath out, and your nose got a fresh wave of nitric oxide each time.`:`${n} long ${n===1?"hum":"hums"}, the longest ${Math.round(L)} seconds. Each one was a slow breath out. Next time, see if one more petal opens.`;
+  try{parent.postMessage({ptp:"result",test:"hum",text:n+" long hums, longest "+Math.round(L)+" s"},"*")}catch(e){}
+}
+$("go").onclick=async()=>{msg("");if(await openMic())start()};
+$("stop").onclick=()=>{if(humOn){humOn=false;const d=performance.now()/1000-humStart;if(d>=MINH)hums.push(d)}finish()};
+$("again").onclick=()=>{show("vStart");setProg(0);petals=[];canvasSize();draw(0);$("count").hidden=true;$("lede").textContent="Breathe in through your nose, then hum, mmm, for as long as feels easy. Every long, steady hum opens the flower a little more."};
+$("retry").onclick=()=>{show("vStart");msg("")};
+window.addEventListener("pagehide",closeMic);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&running)finish()});
+canvasSize();draw(0);
+}
+</script></body></html>
